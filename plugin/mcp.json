@@ -1,8 +1,9 @@
 {
-  "servers": {
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
     "render-ready-media-gate": {
-      "type": "url",
-      "url": "https://render-ready-media-gate.workers.dev/mcp"
+      "type": "streamable-http",
+      "url": "https://render-ready-media-gate.defcronyke.workers.dev/mcp"
     }
   }
 }

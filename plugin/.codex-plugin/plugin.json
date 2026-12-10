@@ -1,0 +1,15 @@
+{
+  "author": {"name": "Jeremy Carter", "email": "defcronyke@eternalvoid.net"},
+  "description": "Inspect creator video, caption, upload and revision readiness, then package LoaF evidence receipts.",
+  "interface": {
+    "capabilities": [],
+    "category": "Productivity",
+    "defaultPrompt": "Audit my media export and publishing evidence.",
+    "developerName": "Jeremy Carter",
+    "displayName": "Render Ready Media Gate",
+    "longDescription": "Inspect MP4 structure locally, check subtitle timing, diagnose caller-supplied TikTok, Instagram and YouTube upload traces, compare delivery revisions, and package evidence as LoaF receipts. Structural checks do not decode media or prove platform publication.",
+    "shortDescription": "Media upload preflight and receipts"
+  },
+  "name": "render-ready-media-gate",
+  "version": "1.0.1"
+}

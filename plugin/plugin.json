@@ -1,7 +1,21 @@
 {
-  "name": "Render Ready Media Gate",
-  "version": "0.1.0",
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "render-ready-media-gate",
+  "version": "1.0.1",
   "description": "A local-first media publishing desk for MP4 preflight, subtitle QA, upload retry triage, revision verification, and LoaF receipts.",
-  "author": "gptenv",
-  "license": "MIT"
+  "author": {"name": "Jeremy Carter"},
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Render Ready Media Gate",
+        "shortDescription": "Media upload preflight and receipts",
+        "longDescription": "Inspect MP4 structure locally, check subtitle timing, diagnose caller-supplied TikTok, Instagram and YouTube upload traces, compare delivery revisions, and package evidence as LoaF receipts. Structural checks do not decode media or prove platform publication.",
+        "developerName": "Jeremy Carter",
+        "category": "Productivity",
+        "capabilities": [],
+        "defaultPrompt": "Audit my media export and publishing evidence."
+      }
+    }
+  }
 }
