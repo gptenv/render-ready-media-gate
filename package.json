@@ -1,0 +1,10 @@
+{
+  "name": "render-ready-media-gate",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {"test": "node --test", "build": "node build.mjs"},
+  "dependencies": {"@x402/core": "2.30.0", "@x402/evm": "2.30.0", "@x402/hono": "2.30.0", "hono": "4.13.23"},
+  "devDependencies": {"esbuild": "0.27.2"}
+}

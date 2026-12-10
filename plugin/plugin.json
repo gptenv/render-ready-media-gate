@@ -1,0 +1,7 @@
+{
+  "name": "Render Ready Media Gate",
+  "version": "0.1.0",
+  "description": "A local-first media publishing desk for MP4 preflight, subtitle QA, upload retry triage, revision verification, and LoaF receipts.",
+  "author": "gptenv",
+  "license": "MIT"
+}

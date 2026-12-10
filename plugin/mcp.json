@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "render-ready-media-gate": {
+      "type": "url",
+      "url": "https://render-ready-media-gate.workers.dev/mcp"
+    }
+  }
+}

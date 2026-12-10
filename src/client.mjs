@@ -1,0 +1,8 @@
+import {inspectMp4} from '/analysis.mjs';
+const $=id=>document.getElementById(id);
+let report=null;
+function show(value){report=value;$('result').textContent=JSON.stringify(value,null,2);$('result').hidden=false;$('download').hidden=false;$('status').textContent=`Report: ${value.verdict||value.state||'complete'}. Video and caption files stay in your browser.`;}
+$('inspect').addEventListener('click',async()=>{try{const file=$('video').files[0];if(!file)throw new Error('Choose an MP4 first.');const result=await inspectMp4(async(offset,length)=>new Uint8Array(await file.slice(offset,offset+length).arrayBuffer()),file.size,$('target').value);result.filename=file.name;show(result);}catch(e){$('status').textContent=e.message;}});
+$('checkCaptions').addEventListener('click',async()=>{try{const file=$('captions').files[0];if(!file)throw new Error('Choose an SRT or VTT file first.');if(file.size>2*1024*1024)throw new Error('Caption file exceeds the 2 MiB local limit.');const {auditCaptions}=await import('/analysis.mjs');show(auditCaptions({filename:file.name,content:await file.text()}));}catch(e){$('status').textContent=e.message;}});
+$('analyzeTrace').addEventListener('click',async()=>{try{const events=JSON.parse($('trace').value);const {analyzeUploadTrace}=await import('/analysis.mjs');show(analyzeUploadTrace({platform:$('platform').value,events}));}catch(e){$('status').textContent=e.message;}});
+$('download').addEventListener('click',()=>{if(!report)return;const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='render-ready-report.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});

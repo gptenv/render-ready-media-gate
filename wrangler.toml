@@ -1,0 +1,13 @@
+name = "render-ready-media-gate"
+main = "dist/index.mjs"
+compatibility_date = "2026-12-09"
+workers_dev = true
+observability.enabled = true
+observability.traces.enabled = true
+
+[[kv_namespaces]]
+binding = "REPORTS"
+id = "REPLACE_WITH_REPORTS_KV_NAMESPACE_ID"
+
+[vars]
+PAY_TO = "0x8CDcbCAC0453b1e94aFf0DDB552d409fea6b7F9F"
