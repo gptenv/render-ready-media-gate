@@ -7,7 +7,7 @@ observability.traces.enabled = true
 
 [[kv_namespaces]]
 binding = "REPORTS"
-id = "REPLACE_WITH_REPORTS_KV_NAMESPACE_ID"
+id = "e7dd3c2196ff429cbe5ef4aee1ffd198"
 
 [vars]
 PAY_TO = "0x8CDcbCAC0453b1e94aFf0DDB552d409fea6b7F9F"

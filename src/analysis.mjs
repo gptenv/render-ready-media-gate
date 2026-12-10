@@ -1,5 +1,5 @@
 const TEXT = new TextDecoder();
-const CONTAINERS = new Set(['moov','trak','mdia','minf','stbl','edts','dinf','mvex','moof','traf','mfra','udta']);
+const CONTAINERS = new Set(['moov','trak','mdia','minf','stbl','edts','dinf','mvex','moof','traf','mfra','udta','meta']);
 const FOURCC = (bytes, offset) => String.fromCharCode(...bytes.subarray(offset, offset + 4));
 const readU32 = (b, o) => new DataView(b.buffer, b.byteOffset, b.byteLength).getUint32(o, false);
 const readU64 = (b, o) => Number(new DataView(b.buffer, b.byteOffset, b.byteLength).getBigUint64(o, false));

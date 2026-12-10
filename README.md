@@ -8,7 +8,7 @@ The browser studio reads MP4 box metadata with file-range reads and never upload
 
 - The browser studio and `/v1/readiness-preview` provide a free trial. Browser checks require no account or server upload.
 - `/v1/dispatch-receipt` offers a US$0.10 x402 payment for a checksum-verified LoaF report receipt on Base (`eip155:8453`). Payment is handled by the external facilitator; this service receives no uploaded video for local browser checks.
-- Stripe Checkout is optional and remains unavailable until `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, and the `REPORTS` KV binding are configured. A signed paid webhook is required to release its report.
+- Stripe Checkout is optional at US$0.50 and remains unavailable until `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, and the `REPORTS` KV binding are configured. A signed paid webhook is required to release its report.
 - Manual destinations are ETH/EVM `0x8CDcbCAC0453b1e94aFf0DDB552d409fea6b7F9F`, BTC `bc1q7x4n86m5u8lkekzlqjwqnx2fdjdzm0elgwuud5`, and Interac e-Transfer/PayPal `jeremy@jeremycarter.ca`. Manual payments require operator reconciliation and do not automatically unlock API results.
 
 This repository does not claim that these payment methods are configured as Stripe-supported payment methods. Stripe only handles Stripe Checkout when the account secret and webhook are configured.
