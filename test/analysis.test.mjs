@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {inspectMp4Bytes,auditCaptions,analyzeUploadTrace,compareUploadManifests,buildReadinessReport} from '../src/analysis.mjs';
+import {readinessReportToLoaf} from '../src/loaf.mjs';
 
 const u32=n=>Uint8Array.of(n>>>24,n>>>16&255,n>>>8&255,n&255);
 const box=(type,...parts)=>{const body=concat(...parts);return concat(u32(body.length+8),new TextEncoder().encode(type),body);};
@@ -34,3 +35,6 @@ test('manifest equality checks hash, size, and duplicate paths',()=>{
   const f={path:'clip.mp4',size:1,sha256:'a'.repeat(64)};assert.equal(compareUploadManifests({expected:{files:[f]},received:{files:[f]}}).ok,true);const bad=compareUploadManifests({expected:{files:[f]},received:{files:[f,f]}});assert.equal(bad.ok,false);assert.deepEqual(bad.duplicatePaths.received,['clip.mp4']);
 });
 test('readiness report summarizes blockers and scope',()=>{const report=buildReadinessReport({platform:'instagram_reels',mp4:{issues:[{severity:'error',code:'x'}]}});assert.equal(report.verdict,'blocked');assert.equal(report.publicationState,'not verified');});
+test('LoaF receipt header verifies the gzip archive and contains report JSON',async()=>{
+  const receipt=await readinessReportToLoaf({schema:'fixture-v1',title:'LoaF check'});const match=receipt.text.match(/^SHA256\(-\)=([a-f0-9]{64}) ([a-f0-9]+)$/);assert.ok(match);const hex=match[2],actual=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(hex)))].map(x=>x.toString(16).padStart(2,'0')).join('');assert.equal(actual,match[1]);const compressed=Uint8Array.from(hex.match(/.{2}/g),x=>parseInt(x,16));const ds=new DecompressionStream('gzip'),writer=ds.writable.getWriter();await writer.write(compressed);await writer.close();const tar=new Uint8Array(await new Response(ds.readable).arrayBuffer());assert.equal(new TextDecoder().decode(tar.subarray(257,263)),'ustar\0');assert.ok(new TextDecoder().decode(tar).includes('"title": "LoaF check"'));assert.equal(receipt.format,'LoaF');
+});
