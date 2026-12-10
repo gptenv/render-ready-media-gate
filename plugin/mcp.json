@@ -3,7 +3,8 @@
   "mcpServers": {
     "render-ready-media-gate": {
       "type": "streamable-http",
-      "url": "https://render-ready-media-gate.defcronyke.workers.dev/mcp"
+      "url": "https://render-ready-media-gate.defcronyke.workers.dev/mcp",
+      "extensions": {"com.openai": {"auth": {"type": "none"}}}
     }
   }
 }
